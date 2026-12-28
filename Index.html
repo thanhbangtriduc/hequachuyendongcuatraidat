@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ quả chuyển động quanh Mặt Trời của Trái Đất – Địa lí 10</title>
+<!-- CẤU HÌNH MATHJAX: bắt buộc, đặt TRƯỚC thẻ nhúng thư viện -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--soft:#eef2fb;--ink:#1d2433;--muted:#566075;--accent:#1d4ed8;--accent2:#be123c;--accent3:#047857;--sun:#d97706;--line:#d5dce9;--grid:#e6ebf4;--stage:#0e1629;--radius:12px}
+[data-theme=dark]{--bg:#0f1524;--panel:#182034;--soft:#222c45;--ink:#e8ecf6;--muted:#a5b0c8;--accent:#7aa2ff;--accent2:#ff7d97;--accent3:#4ade9f;--sun:#fbbf24;--line:#33405e;--grid:#26314c;--stage:#090f1d;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+body.chieu{font-size:1.25rem}
+header{padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+h1{font-size:1.3em}h2{font-size:1em;margin-bottom:8px}h3{font-size:.95em;margin:10px 0 4px}
+.tag{font-size:.86em;color:var(--muted);flex:1 1 180px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-areas:"stage side" "info side";gap:14px;padding:14px;max-width:1520px;margin:auto;align-items:start}
+.main{grid-area:stage;min-width:0}.side{grid-area:side;display:flex;flex-direction:column;gap:12px;min-width:0}.info{grid-area:info;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+/* CSS quyết định kích thước khung; JS chỉ đọc clientWidth/clientHeight */
+.stage{position:relative;height:clamp(340px,55vh,580px);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--stage)}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.chart{position:relative;height:200px;margin-top:8px}.chart>canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:1fr 84px;gap:2px 8px;align-items:center;margin-bottom:10px}
+.ctrl label{font-size:.92em}.ctrl input[type=range]{grid-column:1/-1;width:100%;height:28px;accent-color:var(--accent)}
+input[type=number],select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 6px;width:100%;min-height:34px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chips button{padding:5px 9px;min-height:34px;font-size:.85em;font-weight:600}
+button{border:1px solid transparent;border-radius:9px;padding:7px 13px;min-height:38px;font:inherit;font-size:.93em;font-weight:600;cursor:pointer;background:var(--accent);color:var(--panel)}
+button.s{background:var(--soft);color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.checks label{display:flex;gap:8px;align-items:center;font-size:.92em;min-height:32px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.readout small{display:block;color:var(--muted);font-size:.82em}.readout b{font-variant-numeric:tabular-nums;font-size:1.06em}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{background:none;color:var(--muted);border-radius:0;border:0;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.info ul,.info ol{padding-left:22px}.info li{margin:6px 0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92em;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.note{font-size:.88em;color:var(--muted);margin-top:8px}
+.hint{margin-top:6px;background:var(--soft);border-radius:8px;padding:8px 10px}
+fieldset{border:0;margin-bottom:14px}legend{font-weight:600;margin-bottom:4px}
+.opt{display:flex;gap:8px;align-items:center;min-height:36px;padding:2px 8px;border-radius:8px}
+.opt.dung{background:color-mix(in srgb,var(--accent3) 18%,transparent)}.opt.sai{background:color-mix(in srgb,var(--accent2) 16%,transparent)}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+#mjNotice{display:none;margin:8px 16px;font-size:.88em;color:var(--accent2)}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "side" "info";padding:10px}.stage{height:50vh;min-height:320px}}
+@media print{header button,.side,.tabs,.info button{display:none!important}.app{display:block}.info [role=tabpanel]{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hệ quả chuyển động quanh Mặt Trời của Trái Đất</h1><span class="tag">Địa lí 10 · Chuyển động Trái Đất · Mô phỏng tương tác</span>
+  <button id="btnTheme" class="s">Sáng / Tối</button><button id="btnBig" class="s" aria-pressed="false">Chữ to để chiếu</button>
+</header>
+<p id="mjNotice">Chưa tải được bộ hiển thị công thức (cần mạng). Mô phỏng vẫn chạy, công thức tạm hiện dạng mã.</p>
+<main class="app">
+  <section class="main">
+    <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Quỹ đạo Trái Đất quanh Mặt Trời và hình phóng to Trái Đất với trục nghiêng, vòng sáng tối và vĩ độ quan sát"></canvas></div>
+    <div class="card" style="margin-top:12px">
+      <div class="row">
+        <label for="selChart">Đồ thị</label>
+        <select id="selChart" style="width:auto">
+          <option value="daylen">Độ dài ban ngày theo thời gian trong năm (tại vĩ độ đang chọn)</option>
+          <option value="decl">Chuyển động biểu kiến của Mặt Trời (xích vĩ δ theo ngày)</option>
+          <option value="latlen">Độ dài ban ngày theo vĩ độ vào ngày đang chọn</option>
+        </select>
+      </div>
+      <div class="chart"><canvas id="cvChart" role="img" aria-label="Đồ thị khảo sát độ dài ngày đêm và chuyển động biểu kiến của Mặt Trời"></canvas></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Điều khiển</h2>
+      <div class="ctrl"><label for="D">Ngày trong năm $N$ (<span id="lblDate">22/06</span>)</label><input type="number" id="DN" aria-label="Nhập ngày trong năm"><input type="range" id="D" min="1" max="365" step="1" value="173"></div>
+      <div class="chips" aria-label="Chọn nhanh 4 mốc chính">
+        <button class="s" data-day="80">21/3 Xuân phân</button>
+        <button class="s" data-day="173">22/6 Hạ chí</button>
+        <button class="s" data-day="266">23/9 Thu phân</button>
+        <button class="s" data-day="356">22/12 Đông chí</button>
+      </div>
+      <div class="ctrl"><label for="L">Vĩ độ quan sát $\varphi$ (°)</label><input type="number" id="LN" aria-label="Nhập vĩ độ quan sát"><input type="range" id="L" min="-90" max="90" step="1" value="21"></div>
+      <div class="chips" aria-label="Chọn nhanh địa điểm">
+        <button class="s" data-lat="0">Xích đạo 0°</button>
+        <button class="s" data-lat="21">Hà Nội 21°B</button>
+        <button class="s" data-lat="67">Vòng cực B</button>
+        <button class="s" data-lat="-34">Sydney 34°N</button>
+      </div>
+      <div class="ctrl"><label for="T">Độ nghiêng trục $\varepsilon$ (°)</label><input type="number" id="TN" aria-label="Nhập độ nghiêng trục Trái Đất"><input type="range" id="T" min="0" max="45" step="0.05" value="23.45"></div>
+      <div class="row">
+        <button id="btnRun">▶ Bắt đầu</button><button id="btnStep" class="s">+5 ngày</button><button id="btnReset" class="s">Đặt lại</button>
+        <select id="speed" aria-label="Tốc độ mô phỏng" style="width:auto"><option value="0.5">×0,5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select>
+      </div>
+      <div class="checks" style="margin-top:8px">
+        <label><input type="checkbox" id="chkTerm" checked> Đường phân chia sáng – tối</label>
+        <label><input type="checkbox" id="chkLat" checked> Xích đạo, Chí tuyến &amp; Vòng cực</label>
+        <label><input type="checkbox" id="chkRay" checked> Tia sáng chiếu vuông góc (thiên đỉnh)</label>
+      </div>
+      <p class="note">Mẹo: Kéo trực tiếp Trái Đất trên quỹ đạo để chuyển ngày trong năm.</p>
+    </div>
+    <div class="card">
+      <h2>Số đo tại ngày &amp; vĩ độ đang chọn</h2>
+      <div class="readout">
+        <div><small>Ngày dương lịch</small><b id="rDate"></b></div>
+        <div><small>Mặt Trời lên thiên đỉnh $\delta$</small><b id="rDecl"></b></div>
+        <div><small>Độ dài ban ngày</small><b id="rDay"></b></div>
+        <div><small>Độ dài ban đêm</small><b id="rNight"></b></div>
+        <div><small>Góc nhập xạ trưa $h_{\max}$</small><b id="rHmax"></b></div>
+        <div><small>Mùa (BBC / NBC)</small><b id="rSeason"></b></div>
+      </div>
+      <button id="btnRec" style="margin-top:10px">Ghi vào bảng số liệu</button>
+      <p class="note" id="recNote"></p>
+    </div>
+  </aside>
+
+  <section class="info card">
+    <div class="tabs" role="tablist" aria-label="Nội dung bài">
+      <button role="tab" aria-controls="tHD">Hướng dẫn</button>
+      <button role="tab" aria-controls="tSL">Bảng số liệu</button>
+      <button role="tab" aria-controls="tKP">Khám phá</button>
+      <button role="tab" aria-controls="tLT">Luyện tập</button>
+      <button role="tab" aria-controls="tMH">Mô hình</button>
+    </div>
+    <div id="tHD" role="tabpanel">
+      <h3>Sau bài mô phỏng, em có thể</h3>
+      <ul>
+        <li>Giải thích nguyên nhân sinh ra chuyển động biểu kiến hằng năm của Mặt Trời, các mùa và hiện tượng ngày đêm dài ngắn theo mùa, theo vĩ độ.</li>
+        <li>Xác định vị trí Mặt Trời lên thiên đỉnh, mùa ở hai bán cầu và độ dài ngày – đêm vào 4 ngày 21/3, 22/6, 23/9, 22/12.</li>
+        <li>Phân biệt sự khác nhau về ngày – đêm ở Xích đạo, vùng nội chí tuyến, ngoại chí tuyến và vùng cực.</li>
+      </ul>
+      <h3>Các bước thực hiện</h3>
+      <ol>
+        <li>Bấm lần lượt 4 nút mốc <b>21/3, 22/6, 23/9, 22/12</b>, quan sát hướng trục Trái Đất (không đổi phương) và vùng chiếu sáng ở hai bán cầu.</li>
+        <li>Ghi số liệu tại các mốc đó vào bảng, rồi đổi vĩ độ $\varphi$ (Xích đạo, Hà Nội, Vòng cực Bắc, Sydney) để so sánh độ dài ban ngày.</li>
+        <li>Thử kéo độ nghiêng trục $\varepsilon$ về $0^\circ$ và bấm <b>Bắt đầu</b> để kiểm chứng vai trò quyết định của độ nghiêng trục.</li>
+      </ol>
+    </div>
+    <div id="tSL" role="tabpanel">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Lần</th><th>Ngày</th><th>$\delta$ (°)</th><th>$\varphi$ (°)</th><th>Ngày (h)</th><th>Đêm (h)</th><th>$h_{\max}$ (°)</th><th>Mùa BBC</th><th></th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="btnCSV" class="s">Tải CSV</button><button id="btnClear" class="s">Xoá bảng</button></div>
+      <div class="chart"><canvas id="cvFit" role="img" aria-label="Đối chiếu các điểm đo độ dài ban ngày với đường cong lí thuyết"></canvas></div>
+      <p class="note" id="fitNote"></p>
+    </div>
+    <div id="tKP" role="tabpanel"><ol id="qs"></ol></div>
+    <div id="tLT" role="tabpanel"><div id="quiz"></div><div class="row"><button id="btnNop">Nộp bài</button><b id="diem" role="status"></b></div></div>
+    <div id="tMH" role="tabpanel">
+      <p>Góc xích vĩ Mặt Trời (vĩ độ nơi Mặt Trời lên thiên đỉnh lúc giữa trưa) tính theo hoàng kinh $\lambda = \dfrac{2\pi(N - 80)}{365{,}25}$:</p>
+      <p>$$\sin\delta = \sin\varepsilon \cdot \sin\lambda, \qquad \cos H_0 = -\tan\varphi\tan\delta, \qquad L_{\text{ngày}} = \dfrac{24}{\pi}\arccos(-\tan\varphi\tan\delta).$$</p>
+      <p>Khi $-\tan\varphi\tan\delta \le -1$: ngày địa cực ($24\ \mathrm{h}$); khi $-\tan\varphi\tan\delta \ge 1$: đêm địa cực ($0\ \mathrm{h}$). Góc nhập xạ lúc giữa trưa: $h_{\max} = 90^\circ - |\varphi - \delta|$.</p>
+      <h3>Giả định và giới hạn mô hình</h3>
+      <p>Quỹ đạo Trái Đất coi gần tròn đều quanh Mặt Trời với chu kì $365{,}25$ ngày (mốc Xuân phân ngày $N = 80$, tức 21/3) nên 4 mùa dài bằng nhau theo mô hình hình học. Bỏ qua khúc xạ khí quyển và bán kính góc của đĩa Mặt Trời (tính theo tâm Mặt Trời). Độ nghiêng trục chuẩn của Trái Đất lấy $\varepsilon = 23^\circ 27' \approx 23{,}45^\circ$.</p>
+      <h3>Đối chiếu với giá trị chuẩn</h3>
+      <div class="scroll"><table><thead><tr><th>Đại lượng kiểm chứng</th><th>Mô phỏng</th><th>Chuẩn</th><th></th></tr></thead><tbody id="tests"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  // ---------- KHUNG GIAO DIỆN DÙNG CHUNG ----------
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d).replace(".", ",").replace(/^-(0(?:,0+)?)$/, "$1") : "–";
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const typeset = box => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(e => console.warn(e)); };
+  const clearTex = box => { if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([box]); };
+
+  function bindParam(id, onChange) {
+    const r = $(id), n = $(id + "N"), lo = +r.min, hi = +r.max;
+    n.min = r.min; n.max = r.max; n.step = r.step; n.value = r.value;
+    r.addEventListener("input", () => { n.value = r.value; onChange(); });
+    n.addEventListener("change", () => { r.value = n.value === "" ? r.value : clamp(+n.value, lo, hi); n.value = r.value; onChange(); });
+  }
+  const setParam = (id, v) => { $(id).value = v; $(id + "N").value = $(id).value; };
+
+  function initTabs() {
+    const tabs = [...document.querySelectorAll("[role=tab]")];
+    const show = t => tabs.forEach(b => {
+      const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      $(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    tabs.forEach((b, i) => {
+      b.addEventListener("click", () => { show(b); onResize(); });
+      b.addEventListener("keydown", e => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+        const t = tabs[(i + d + tabs.length) % tabs.length]; show(t); t.focus(); onResize();
+      });
+    });
+    show(tabs[0]);
+  }
+  function initHeader() {
+    $("btnTheme").addEventListener("click", () => {
+      const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "" : "dark"; onResize();
+    });
+    $("btnBig").addEventListener("click", () => {
+      const on = document.body.classList.toggle("chieu"); $("btnBig").setAttribute("aria-pressed", on); onResize();
+    });
+  }
+  function renderQuestions() {
+    const box = $("qs"); clearTex(box);
+    box.innerHTML = QUESTIONS.map((it, i) =>
+      `<li><div>${it.q}</div><button class="s" data-i="${i}" aria-expanded="false">Xem gợi ý</button><div class="hint" id="hint${i}" hidden>${it.h}</div></li>`).join("");
+    typeset(box);
+  }
+  $("qs").addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const h = $("hint" + b.dataset.i); h.hidden = !h.hidden;
+    b.textContent = h.hidden ? "Xem gợi ý" : "Ẩn gợi ý"; b.setAttribute("aria-expanded", !h.hidden);
+  });
+  function renderQuiz(picks) {
+    const box = $("quiz"); clearTex(box);
+    box.innerHTML = BANK.map((it, i) => `<fieldset><legend>Câu ${i + 1}. ${it.q}</legend>` + it.options.map((o, k) => {
+      const cls = !picks ? "" : k === it.answer ? " dung" : k === picks[i] ? " sai" : "";
+      const mark = !picks ? "" : k === it.answer ? "✓" : k === picks[i] ? "✗" : "";
+      return `<label class="opt${cls}"><input type="radio" name="q${i}" value="${k}"${picks ? " disabled" : ""}${picks && picks[i] === k ? " checked" : ""}><span>${o}</span> ${mark}</label>`;
+    }).join("") + (picks ? `<div class="hint">${it.solution}</div>` : "") + `</fieldset>`).join("");
+    typeset(box);
+  }
+  $("btnNop").addEventListener("click", () => {
+    if ($("btnNop").dataset.done) { delete $("btnNop").dataset.done; $("btnNop").textContent = "Nộp bài"; $("diem").textContent = ""; renderQuiz(null); return; }
+    const picks = BANK.map((_, i) => { const c = document.querySelector(`input[name=q${i}]:checked`); return c ? +c.value : -1; });
+    const thieu = picks.filter(p => p < 0).length;
+    if (thieu) { $("diem").textContent = `Còn ${thieu} câu chưa chọn.`; return; }
+    const dung = picks.filter((p, i) => p === BANK[i].answer).length;
+    $("diem").textContent = `Đúng ${dung}/${BANK.length} câu.`;
+    $("btnNop").dataset.done = "1"; $("btnNop").textContent = "Làm lại"; renderQuiz(picks);
+  });
+  function renderTests() {
+    $("tests").innerHTML = selfTest().map(t => {
+      const ok = Math.abs(t.tinh - t.chuan) <= t.saiSo;
+      return `<tr><td style="text-align:left">${t.ten}</td><td>${fmt(t.tinh, 3)}</td><td>${fmt(t.chuan, 3)}</td><td>${ok ? "✓ khớp" : "✗ lệch"}</td></tr>`;
+    }).join("");
+  }
+  function fit(cv) {
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (w < 20 || h < 20) return null;
+    const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    return { c, w, h };
+  }
+  function niceStep(range, n) {
+    const raw = range / Math.max(1, n), p = 10 ** Math.floor(Math.log10(raw)), m = raw / p;
+    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  }
+  function drawChart(cv, { x: [x0, x1], y: [y0, y1], xName, yName, series }) {
+    const f = fit(cv); if (!f) return;
+    const { c, w, h } = f, L = 50, R = 14, T = 26, B = 32;
+    const X = v => L + (v - x0) / (x1 - x0) * (w - L - R), Y = v => h - B - (v - y0) / (y1 - y0) * (h - T - B);
+    c.font = "12px system-ui, Arial"; c.lineWidth = 1;
+    const sx = niceStep(x1 - x0, w / 95), sy = niceStep(y1 - y0, 4);
+    const dec = s => Math.max(0, -Math.floor(Math.log10(s) + 1e-9));
+    c.strokeStyle = css("--grid"); c.fillStyle = css("--muted"); c.textAlign = "center"; c.textBaseline = "top";
+    for (let v = Math.ceil(x0 / sx - 1e-9) * sx; v <= x1 + 1e-9; v += sx) {
+      c.beginPath(); c.moveTo(X(v), T); c.lineTo(X(v), h - B); c.stroke();
+      if (X(v) < w - 58) c.fillText(fmt(v, dec(sx)), X(v), h - B + 6);
+    }
+    c.textAlign = "right"; c.textBaseline = "middle";
+    for (let v = Math.ceil(y0 / sy - 1e-9) * sy; v <= y1 + 1e-9; v += sy) {
+      c.beginPath(); c.moveTo(L, Y(v)); c.lineTo(w - R, Y(v)); c.stroke();
+      c.fillText(fmt(v, dec(sy)), L - 6, Y(v));
+    }
+    c.fillStyle = css("--ink"); c.textBaseline = "top"; c.fillText(xName, w - 4, h - B + 6); c.textAlign = "left"; c.fillText(yName, 6, 4);
+    let lx = Math.max(92, c.measureText(yName).width + 24);
+    series.forEach(s => {
+      if (s.name) {
+        c.fillStyle = s.color;
+        if (s.dots) { c.beginPath(); c.arc(lx + 5, 11, 4, 0, 7); c.fill(); } else c.fillRect(lx, 9, 14, 3);
+        c.fillStyle = css("--ink"); c.fillText(s.name, lx + 18, 4); lx += c.measureText(s.name).width + 32;
+      }
+      c.save(); c.beginPath(); c.rect(L, T, w - L - R, h - T - B); c.clip();
+      c.strokeStyle = c.fillStyle = s.color; c.lineWidth = s.width || 2; c.setLineDash(s.dash || []); c.beginPath();
+      let pen = false;
+      s.pts.forEach(p => {
+        if (!p || !Number.isFinite(p[1])) { pen = false; return; }
+        if (s.dots) { const rad = s.radius || 4.8; c.moveTo(X(p[0]) + rad, Y(p[1])); c.arc(X(p[0]), Y(p[1]), rad, 0, 7); }
+        else { pen ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1])); pen = true; }
+      });
+      s.dots ? c.fill() : c.stroke(); c.restore();
+    });
+  }
+
+  // ---------- NỘI DUNG BÀI: TeX trong chuỗi JS dùng 2 dấu \\ ----------
+  const QUESTIONS = [
+    { q: "Kéo thanh trượt độ nghiêng trục $\\varepsilon$ về $0^\\circ$ rồi bấm <b>Bắt đầu</b>. Em dự đoán các mùa và độ dài ngày – đêm sẽ thay đổi thế nào?",
+      h: "Khi $\\varepsilon = 0^\\circ$, xích vĩ Mặt Trời luôn bằng $0^\\circ$ (luôn lên thiên đỉnh ở Xích đạo). Trái Đất sẽ không có 4 mùa và mọi nơi đều có ngày dài đúng $12\\ \\mathrm{h}$, đêm dài $12\\ \\mathrm{h}$ quanh năm." },
+    { q: "Đặt lại $\\varepsilon = 23{,}45^\\circ$ và giữ vĩ độ Hà Nội ($21^\\circ$ B). Bấm lần lượt 4 mốc 21/3, 22/6, 23/9, 22/12 để kiểm tra ngày nào ban ngày dài nhất, ngắn nhất và bằng ban đêm.",
+      h: "Ở Bắc bán cầu, ngày dài nhất là Hạ chí 22/6 (khoảng $13{,}3\\ \\mathrm{h}$ tại Hà Nội), ngắn nhất là Đông chí 22/12 (khoảng $10{,}7\\ \\mathrm{h}$), còn Xuân phân 21/3 và Thu phân 23/9 có ngày dài bằng đêm ($12\\ \\mathrm{h}$)." },
+    { q: "Chọn ngày 22/6 (Hạ chí), kéo vĩ độ $\\varphi$ lên $67^\\circ$ B (trong Vòng cực Bắc) rồi kéo xuống $-67^\\circ$ N (trong Vòng cực Nam). Giải thích vì sao xuất hiện ngày và đêm kéo dài $24\\ \\mathrm{h}$.",
+      h: "Vào 22/6, bán cầu Bắc ngả tối đa về phía Mặt Trời nên toàn bộ khu vực từ Vòng cực Bắc ($66^\\circ 33'$ B) đến cực Bắc nằm hoàn toàn trong nửa được chiếu sáng (ngày địa cực $24\\ \\mathrm{h}$); ngược lại từ Vòng cực Nam đến cực Nam chìm trong bóng tối suốt $24\\ \\mathrm{h}$." },
+    { q: "Chuyển đồ thị sang <b>Chuyển động biểu kiến của Mặt Trời</b>. Tại Hà Nội ($21^\\circ$ B), trong một năm Mặt Trời lên thiên đỉnh ($\\delta = 21^\\circ$) mấy lần? Còn tại $40^\\circ$ B thì sao?",
+      h: "Vì $21^\\circ < 23{,}45^\\circ$ (nội chí tuyến), đường $\\delta(N)$ cắt mức $21^\\circ$ hai lần trong năm (cuối tháng 5 và giữa tháng 7). Vĩ độ $40^\\circ$ B nằm ngoài chí tuyến nên không bao giờ có Mặt Trời lên thiên đỉnh." }
+  ];
+
+  const BANK = [
+    { q: "Nguyên nhân chủ yếu sinh ra hiện tượng các mùa trên Trái Đất là do",
+      options: ["Trái Đất tự quay quanh trục từ Tây sang Đông.", "khoảng cách từ Trái Đất đến Mặt Trời thay đổi theo quỹ đạo elip.", "trục Trái Đất nghiêng với mặt phẳng quỹ đạo và không đổi phương khi chuyển động quanh Mặt Trời.", "Trái Đất có dạng hình cầu nên góc chiếu sáng giảm dần về hai cực."], answer: 2,
+      solution: "Khi Trái Đất chuyển động quanh Mặt Trời, trục luôn nghiêng góc $66^\\circ 33'$ với mặt phẳng quỹ đạo (hay $23^\\circ 27'$ với pháp tuyến) và không đổi phương, làm hai bán cầu lần lượt ngả về phía Mặt Trời, sinh ra 4 mùa." },
+    { q: "Vào ngày Hạ chí (22/6), tia sáng Mặt Trời chiếu vuông góc với tiếp tuyến bề mặt Trái Đất lúc giữa trưa tại",
+      options: ["Chí tuyến Bắc ($23^\\circ 27'$ B).", "Xích đạo ($0^\\circ$).", "Chí tuyến Nam ($23^\\circ 27'$ N).", "Vòng cực Bắc ($66^\\circ 33'$ B)."], answer: 0,
+      solution: "Ngày 22/6 (Hạ chí), bán cầu Bắc ngả về phía Mặt Trời nhiều nhất nên Mặt Trời lên thiên đỉnh tại Chí tuyến Bắc ($23^\\circ 27'$ B)." },
+    { q: "Khu vực nào trên Trái Đất có hai lần Mặt Trời lên thiên đỉnh trong một năm?",
+      options: ["Tại Chí tuyến Bắc và Chí tuyến Nam.", "Từ hai Chí tuyến đến hai Vòng cực.", "Từ hai Vòng cực đến hai cực.", "Khu vực nằm giữa Chí tuyến Bắc và Chí tuyến Nam (nội chí tuyến)."], answer: 3,
+      solution: "Mặt Trời chuyển động biểu kiến từ Chí tuyến Nam lên Chí tuyến Bắc rồi quay lại, nên mọi địa điểm nằm giữa hai chí tuyến đều có 2 lần Mặt Trời lên thiên đỉnh mỗi năm (tại đúng hai chí tuyến chỉ có 1 lần)." },
+    { q: "Nơi nào trên Trái Đất có độ dài ngày và đêm luôn bằng nhau ($12\\ \\mathrm{h}$) suốt cả năm?",
+      options: ["Tại Chí tuyến Bắc.", "Tại Xích đạo ($0^\\circ$).", "Tại Vòng cực Bắc.", "Tại cực Bắc."], answer: 1,
+      solution: "Tại Xích đạo ($\\varphi = 0^\\circ$), $\\cos H_0 = -\\tan 0^\\circ \\tan\\delta = 0 \\Rightarrow H_0 = 90^\\circ$, nên ngày và đêm luôn dài đúng $12\\ \\mathrm{h}$ quanh năm." },
+    { q: "Vào ngày Đông chí (22/12), ở bán cầu Nam đang là mùa nào và có đặc điểm ngày – đêm ra sao?",
+      options: ["Mùa đông, ngày ngắn hơn đêm.", "Mùa thu, ngày dài bằng đêm.", "Mùa hạ, ngày dài hơn đêm.", "Mùa xuân, ngày dài hơn đêm."], answer: 2,
+      solution: "Ngày 22/12, Mặt Trời lên thiên đỉnh ở Chí tuyến Nam nên bán cầu Nam ngả về phía Mặt Trời: đang là mùa hạ và có ngày dài hơn đêm (trái ngược hoàn toàn với bán cầu Bắc)." },
+    { q: "Vào ngày Xuân phân (21/3), góc nhập xạ lúc giữa trưa $h_{\\max}$ tại Hà Nội (vĩ độ $21^\\circ$ B) bằng",
+      options: ["$69^\\circ$.", "$21^\\circ$.", "$90^\\circ$.", "$45{,}5^\\circ$."], answer: 0,
+      solution: "Ngày 21/3 có $\\delta = 0^\\circ$. Áp dụng công thức $h_{\\max} = 90^\\circ - |\\varphi - \\delta| = 90^\\circ - |21^\\circ - 0^\\circ| = 69^\\circ$." }
+  ];
+
+  // ---------- MÔ HÌNH THIÊN VĂN HỌC (hàm thuần, không đụng giao diện) ----------
+  const DEG = Math.PI / 180;
+  const MONTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  function dayToDate(day) {
+    let d = ((Math.round(day) - 1) % 365 + 365) % 365 + 1;
+    let m = 0;
+    while (m < 11 && d > MONTHS[m]) { d -= MONTHS[m]; m++; }
+    return `${String(d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")}`;
+  }
+  function solarState(day, latDeg, tiltDeg) {
+    const lambda = 2 * Math.PI * (day - 80) / 365.25; // 0 tại 21/3 (Xuân phân)
+    const eps = tiltDeg * DEG;
+    const delta = Math.asin(clamp(Math.sin(eps) * Math.sin(lambda), -1, 1));
+    const deltaDeg = delta / DEG;
+    const phi = clamp(latDeg, -89.999, 89.999) * DEG;
+    const cH = -Math.tan(phi) * Math.tan(delta);
+    let dayH;
+    if (cH <= -1) dayH = 24;
+    else if (cH >= 1) dayH = 0;
+    else dayH = (24 / Math.PI) * Math.acos(cH);
+    const hMax = 90 - Math.abs(latDeg - deltaDeg);
+    // Mùa theo thiên văn (4 cung 90° từ Xuân phân)
+    const ang = ((lambda / DEG) % 360 + 360) % 360;
+    let nh, sh;
+    if (tiltDeg < 0.5) { nh = sh = "Không phân mùa"; }
+    else if (ang < 90) { nh = "Xuân"; sh = "Thu"; }
+    else if (ang < 180) { nh = "Hạ"; sh = "Đông"; }
+    else if (ang < 270) { nh = "Thu"; sh = "Xuân"; }
+    else { nh = "Đông"; sh = "Hạ"; }
+    return { lambda, delta, deltaDeg, dayH, nightH: 24 - dayH, hMax, nh, sh };
+  }
+  function selfTest() {
+    const sEq = solarState(80, 21, 23.45);
+    const sEqat = solarState(171.3125, 0, 23.45);
+    const sPolar = solarState(171.3125, 66.55, 23.45);
+    const sTropic = solarState(171.3125, 23.45, 23.45);
+    return [
+      { ten: "Độ dài ngày lúc Xuân phân tại 21°B (h)", tinh: sEq.dayH, chuan: 12.0, saiSo: 0.001 },
+      { ten: "Độ dài ngày lúc Hạ chí tại Xích đạo 0° (h)", tinh: sEqat.dayH, chuan: 12.0, saiSo: 0.001 },
+      { ten: "Độ dài ngày lúc Hạ chí tại Vòng cực Bắc 66,55°B (h)", tinh: sPolar.dayH, chuan: 24.0, saiSo: 0.001 },
+      { ten: "Góc nhập xạ trưa lúc Hạ chí tại Chí tuyến Bắc (°)", tinh: sTropic.hMax, chuan: 90.0, saiSo: 0.001 }
+    ];
+  }
+
+  // ---------- TRẠNG THÁI ----------
+  const DEFAULTS = { day: 173, lat: 21, tilt: 23.45 };
+  const P = { ...DEFAULTS };
+  let rows = [], running = false, lastTs = 0, dragOrbit = false, orbitGeo = null;
+
+  const fmtLat = v => Math.abs(v) < 0.05 ? "0°" : `${fmt(Math.abs(v), 1)}°${v > 0 ? "B" : "N"}`;
+
+  // ---------- VẼ TRÊN CANVAS CHÍNH: QUỸ ĐẠO (TRÁI) + PHÓNG TO TRÁI ĐẤT (PHẢI) ----------
+  function drawStage() {
+    const f = fit($("cv")); if (!f) return;
+    const { c, w, h } = f;
+    const m = solarState(P.day, P.lat, P.tilt);
+    const wide = w >= 620;
+    const splitX = wide ? Math.round(w * 0.56) : w;
+
+    // Nền không gian với các chấm sao tĩnh theo công thức xác định
+    c.fillStyle = css("--stage"); c.fillRect(0, 0, w, h);
+    c.fillStyle = "rgba(255,255,255,0.28)";
+    for (let i = 0; i < 42; i++) {
+      const sx = ((i * 197 + 31) % 1000) / 1000 * w;
+      const sy = ((i * 353 + 73) % 1000) / 1000 * h;
+      c.fillRect(sx, sy, (i % 3 === 0) ? 2 : 1.3, (i % 3 === 0) ? 2 : 1.3);
+    }
+
+    // ===== PHẦN 1: QUỸ ĐẠO QUANH MẶT TRỜI =====
+    const ox = splitX * 0.5, oy = wide ? h * 0.52 : h * 0.34;
+    const rx = Math.min(splitX * 0.37, wide ? h * 0.44 : h * 0.36);
+    const ry = rx * 0.54;
+    orbitGeo = { ox, oy, rx, ry };
+
+    // Đường quỹ đạo elip phối cảnh
+    c.strokeStyle = "rgba(165,180,210,0.45)"; c.lineWidth = 1.6; c.setLineDash([5, 4]);
+    c.beginPath(); c.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+
+    // Mặt Trời ở tâm
+    const sunR = Math.min(22, rx * 0.14);
+    const grad = c.createRadialGradient(ox, oy, sunR * 0.2, ox, oy, sunR * 2.2);
+    grad.addColorStop(0, "#fef08a"); grad.addColorStop(0.45, "#f59e0b"); grad.addColorStop(1, "rgba(245,158,11,0)");
+    c.fillStyle = grad; c.beginPath(); c.arc(ox, oy, sunR * 2.2, 0, 7); c.fill();
+    c.fillStyle = "#fde047"; c.beginPath(); c.arc(ox, oy, sunR, 0, 7); c.fill();
+
+    // Bốn mốc chính: 21/3 (dưới, θ=90°), 22/6 (phải, θ=0° → cực Bắc nghiêng sang trái về Mặt Trời!),
+    // 23/9 (trên, θ=-90°), 22/12 (trái, θ=180° → cực Bắc nghiêng sang trái ra xa Mặt Trời!)
+    // Với quy ước θ = π/2 - λ: khi λ=0 (21/3) → θ=π/2 (dưới); λ=π/2 (22/6) → θ=0 (phải);
+    // λ=π (23/9) → θ=-π/2 (trên); λ=3π/2 (22/12) → θ=π (trái). Chuyển động ngược chiều kim đồng hồ!
+    const marks = [
+      { label: "21/3 Xuân phân", lam: 0, dx: 0, dy: 16 },
+      { label: "22/6 Hạ chí", lam: Math.PI / 2, dx: 0, dy: -22 },
+      { label: "23/9 Thu phân", lam: Math.PI, dx: 0, dy: -14 },
+      { label: "22/12 Đông chí", lam: 1.5 * Math.PI, dx: 0, dy: -22 }
+    ];
+    c.font = "600 11.5px system-ui, Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    marks.forEach(mk => {
+      const th = Math.PI / 2 - mk.lam;
+      const mx = ox + rx * Math.cos(th), my = oy + ry * Math.sin(th);
+      c.fillStyle = "rgba(226,232,240,0.75)";
+      c.beginPath(); c.arc(mx, my, 3.2, 0, 7); c.fill();
+      c.fillStyle = "#cbd5e1";
+      c.fillText(mk.label, mx + mk.dx, my + mk.dy);
+    });
+
+    // Vị trí Trái Đất hiện tại trên quỹ đạo
+    const thE = Math.PI / 2 - m.lambda;
+    const ex = ox + rx * Math.cos(thE), ey = oy + ry * Math.sin(thE);
+    // Tia nối Mặt Trời – Trái Đất
+    c.strokeStyle = "rgba(253,224,71,0.45)"; c.lineWidth = 1.3;
+    c.beginPath(); c.moveTo(ox, oy); c.lineTo(ex, ey); c.stroke();
+
+    // Vẽ Trái Đất nhỏ trên quỹ đạo (bán cầu hướng về Mặt Trời sáng, hướng ngược lại tối)
+    const eR = Math.min(13, rx * 0.085);
+    const sunAng = Math.atan2(oy - ey, ox - ex);
+    c.save(); c.translate(ex, ey);
+    c.fillStyle = "#1e3a8a"; c.beginPath(); c.arc(0, 0, eR, 0, 7); c.fill();
+    c.fillStyle = "#60a5fa"; c.beginPath(); c.arc(0, 0, eR, sunAng - Math.PI / 2, sunAng + Math.PI / 2); c.closePath(); c.fill();
+    // Trục Trái Đất luôn nghiêng sang TRÁI góc ε (không đổi phương!)
+    const tiltRad = P.tilt * DEG;
+    const ax = -Math.sin(tiltRad) * (eR + 7), ay = -Math.cos(tiltRad) * (eR + 7);
+    c.strokeStyle = "#f8fafc"; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(-ax, -ay); c.lineTo(ax, ay); c.stroke();
+    c.fillStyle = "#f8fafc"; c.font = "700 10px system-ui, Arial";
+    c.fillText("B", ax - 4, ay - 6);
+    c.restore();
+
+    // Tiêu đề khung trái
+    c.fillStyle = "#e2e8f0"; c.font = "600 12.5px system-ui, Arial"; c.textAlign = "left"; c.textBaseline = "top";
+    c.fillText("Quỹ đạo quanh Mặt Trời (ngược chiều kim đồng hồ)", 12, 10);
+
+    // ===== PHẦN 2: HÌNH PHÓNG TO TRÁI ĐẤT (ánh sáng Mặt Trời chiếu song song từ TRÁI sang PHẢI) =====
+    // Góc nghiêng hiệu dụng của trục Trái Đất về phía Mặt Trời chính là góc xích vĩ δ!
+    // Khi δ > 0 (Hạ chí): cực Bắc nghiêng sang TRÁI (về phía Mặt Trời).
+    // Khi δ < 0 (Đông chí): cực Bắc nghiêng sang PHẢI (ra xa Mặt Trời).
+    const gx = wide ? splitX + (w - splitX) * 0.52 : w * 0.52;
+    const gy = wide ? h * 0.54 : h * 0.78;
+    const gR = wide ? Math.min((w - splitX) * 0.31, h * 0.31) : Math.min(w * 0.2, h * 0.17);
+
+    if (wide) {
+      c.strokeStyle = "rgba(148,163,184,0.28)"; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(splitX, 14); c.lineTo(splitX, h - 14); c.stroke();
+      c.fillStyle = "#e2e8f0"; c.font = "600 12.5px system-ui, Arial"; c.textAlign = "left"; c.textBaseline = "top";
+      c.fillText("Cận cảnh chiếu sáng & vĩ độ quan sát", splitX + 12, 10);
+    }
+
+    // Các tia sáng Mặt Trời song song từ trái sang phải
+    const rayX0 = gx - gR * 1.65, rayX1 = gx - gR - 6;
+    c.strokeStyle = "rgba(253,224,71,0.5)"; c.lineWidth = 1.4;
+    [-0.62, -0.31, 0, 0.31, 0.62].forEach(k => {
+      const ryPos = gy + k * gR;
+      c.beginPath(); c.moveTo(rayX0, ryPos); c.lineTo(rayX1, ryPos); c.stroke();
+      c.fillStyle = "rgba(253,224,71,0.75)";
+      c.beginPath(); c.moveTo(rayX1 + 4, ryPos); c.lineTo(rayX1 - 3, ryPos - 3.5); c.lineTo(rayX1 - 3, ryPos + 3.5); c.closePath(); c.fill();
+    });
+    if ($("chkRay").checked) {
+      // Tia chiếu vuông góc tại tâm (vĩ độ δ)
+      c.strokeStyle = "#facc15"; c.lineWidth = 2.6;
+      c.beginPath(); c.moveTo(rayX0 - 4, gy); c.lineTo(gx - gR, gy); c.stroke();
+    }
+
+    // Quả địa cầu phóng to
+    c.save(); c.translate(gx, gy);
+    // Nửa tối (phải) và nửa sáng (trái)
+    c.fillStyle = "#172554"; c.beginPath(); c.arc(0, 0, gR, 0, 7); c.fill();
+    c.fillStyle = "#38bdf8"; c.beginPath(); c.arc(0, 0, gR, Math.PI / 2, Math.PI * 1.5); c.closePath(); c.fill();
+
+    // Đường các vĩ tuyến xoay theo góc -δ (khi δ > 0, cực Bắc nghiêng sang trái góc δ)
+    c.save(); c.rotate(-m.delta);
+    // Trục Trái Đất B–N
+    c.strokeStyle = "#f8fafc"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(0, -gR * 1.24); c.lineTo(0, gR * 1.24); c.stroke();
+    c.fillStyle = "#f8fafc"; c.font = "700 12px system-ui, Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("B", 0, -gR * 1.33); c.fillText("N", 0, gR * 1.33);
+
+    // Hàm vẽ một đường vĩ tuyến (đoạn dây cung ngang trong hệ trục đã xoay)
+    const drawParallel = (latD, col, dash, lw) => {
+      const y = -gR * Math.sin(latD * DEG), halfX = gR * Math.cos(latD * DEG);
+      c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash);
+      c.beginPath(); c.moveTo(-halfX, y); c.lineTo(halfX, y); c.stroke(); c.setLineDash([]);
+    };
+
+    if ($("chkLat").checked) {
+      drawParallel(0, "#ffffff", [], 2);                              // Xích đạo
+      if (P.tilt > 0.5) {
+        drawParallel(P.tilt, "#fde047", [4, 3], 1.3);                 // Chí tuyến Bắc
+        drawParallel(-P.tilt, "#fde047", [4, 3], 1.3);                // Chí tuyến Nam
+        drawParallel(90 - P.tilt, "#c4b5fd", [3, 3], 1.3);            // Vòng cực Bắc
+        drawParallel(-(90 - P.tilt), "#c4b5fd", [3, 3], 1.3);         // Vòng cực Nam
+      }
+    }
+    // Vĩ tuyến quan sát φ (tô nổi màu đỏ hồng)
+    drawParallel(P.lat, "#fb7185", [], 2.6);
+    const py = -gR * Math.sin(P.lat * DEG), px = -gR * Math.cos(P.lat * DEG);
+    c.fillStyle = "#fb7185"; c.beginPath(); c.arc(px, py, 4.5, 0, 7); c.fill();
+    c.restore();
+
+    // Đường phân chia sáng – tối (thẳng đứng ở x = 0)
+    if ($("chkTerm").checked) {
+      c.strokeStyle = "#f8fafc"; c.lineWidth = 2; c.setLineDash([5, 4]);
+      c.beginPath(); c.moveTo(0, -gR * 1.12); c.lineTo(0, gR * 1.12); c.stroke(); c.setLineDash([]);
+    }
+    // Viền quả cầu
+    c.strokeStyle = "rgba(255,255,255,0.45)"; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(0, 0, gR, 0, 7); c.stroke();
+    c.restore();
+
+    // Chú thích ngắn dưới hình phóng to
+    c.fillStyle = "#cbd5e1"; c.font = "12px system-ui, Arial"; c.textAlign = "center"; c.textBaseline = "top";
+    c.fillText(`Thiên đỉnh: ${fmtLat(m.deltaDeg)} · Quan sát: ${fmtLat(P.lat)}`, gx, gy + gR * 1.24 + 8);
+  }
+
+  // ---------- ĐỒ THỊ CHÍNH ----------
+  function drawMainChart() {
+    const mode = $("selChart").value;
+    const m = solarState(P.day, P.lat, P.tilt);
+    const acc = css("--accent"), acc2 = css("--accent2"), acc3 = css("--accent3");
+    if (mode === "daylen") {
+      const pts = [];
+      for (let d = 1; d <= 365; d += 2) pts.push([d, solarState(d, P.lat, P.tilt).dayH]);
+      drawChart($("cvChart"), {
+        x: [1, 365], y: [0, 24], xName: "Ngày N", yName: "Giờ sáng (h)",
+        series: [
+          { name: "12 giờ", color: css("--muted"), pts: [[1, 12], [365, 12]], dash: [5, 4], width: 1.3 },
+          { name: `Tại ${fmtLat(P.lat)}`, color: acc, pts },
+          { name: "Đang chọn", color: acc2, pts: [[P.day, m.dayH]], dots: true, radius: 5.5 }
+        ]
+      });
+    } else if (mode === "decl") {
+      const pts = [];
+      for (let d = 1; d <= 365; d += 2) pts.push([d, solarState(d, P.lat, P.tilt).deltaDeg]);
+      const lim = Math.max(25, Math.ceil(P.tilt / 5) * 5 + 5);
+      drawChart($("cvChart"), {
+        x: [1, 365], y: [-lim, lim], xName: "Ngày N", yName: "δ (°)",
+        series: [
+          { name: "Xích đạo 0°", color: css("--muted"), pts: [[1, 0], [365, 0]], dash: [5, 4], width: 1.3 },
+          { name: "Thiên đỉnh δ(N)", color: acc3, pts },
+          { name: "Đang chọn", color: acc2, pts: [[P.day, m.deltaDeg]], dots: true, radius: 5.5 }
+        ]
+      });
+    } else {
+      const pts = [];
+      for (let lat = -90; lat <= 90; lat += 2) pts.push([lat, solarState(P.day, lat, P.tilt).dayH]);
+      drawChart($("cvChart"), {
+        x: [-90, 90], y: [0, 24], xName: "Vĩ độ φ (°)", yName: "Giờ sáng (h)",
+        series: [
+          { name: "12 giờ", color: css("--muted"), pts: [[-90, 12], [90, 12]], dash: [5, 4], width: 1.3 },
+          { name: `Ngày ${dayToDate(P.day)}`, color: acc, pts },
+          { name: "Đang chọn", color: acc2, pts: [[P.lat, m.dayH]], dots: true, radius: 5.5 }
+        ]
+      });
+    }
+  }
+
+  function drawFit() {
+    const same = rows.filter(x => x.lat === P.lat && Math.abs(x.tilt - P.tilt) < 0.01);
+    const pts = same.map(x => [x.day, x.dayH]);
+    const curve = [];
+    for (let d = 1; d <= 365; d += 3) curve.push([d, solarState(d, P.lat, P.tilt).dayH]);
+    drawChart($("cvFit"), {
+      x: [1, 365], y: [0, 24], xName: "Ngày N", yName: "Giờ sáng (h)",
+      series: [
+        { name: `Đường lí thuyết (${fmtLat(P.lat)})`, color: css("--accent"), pts: curve, dash: [5, 4] },
+        { name: "Số liệu đã ghi", color: css("--accent2"), pts, dots: true, radius: 5 }
+      ]
+    });
+    $("fitNote").textContent = pts.length
+      ? `Đã đối chiếu ${pts.length} điểm đo tại ${fmtLat(P.lat)} (ε = ${fmt(P.tilt, 2)}°) với đường cong lí thuyết.`
+      : `Ghi các mốc ngày tại cùng vĩ độ ${fmtLat(P.lat)} để thấy các điểm đo nằm khớp lên đường cong độ dài ban ngày.`;
+  }
+
+  // ---------- CẬP NHẬT SỐ ĐO ----------
+  function updateText() {
+    const m = solarState(P.day, P.lat, P.tilt);
+    const dStr = dayToDate(P.day);
+    $("lblDate").textContent = dStr;
+    $("rDate").textContent = dStr;
+    $("rDecl").textContent = fmtLat(m.deltaDeg);
+    $("rDay").textContent = fmt(m.dayH, 2) + " h";
+    $("rNight").textContent = fmt(m.nightH, 2) + " h";
+    $("rHmax").textContent = m.hMax > 0 ? fmt(m.hMax, 1) + "°" : "Không mọc";
+    $("rSeason").textContent = P.tilt < 0.5 ? "Không phân mùa" : `${m.nh} / ${m.sh}`;
+  }
+
+  function render() { updateText(); drawStage(); drawMainChart(); }
+  function onResize() { render(); drawFit(); }
+
+  function syncParams() {
+    P.day = +$("D").value; P.lat = +$("L").value; P.tilt = +$("T").value;
+    $("recNote").textContent = "";
+    render(); drawFit();
+  }
+
+  // ---------- VÒNG LẶP CHUYỂN ĐỘNG ----------
+  function setRunning(on) {
+    if (on === running) return;
+    running = on; $("btnRun").textContent = on ? "⏸ Tạm dừng" : "▶ Bắt đầu";
+    if (on) { lastTs = performance.now(); requestAnimationFrame(loop); }
+  }
+  function loop(ts) {
+    if (!running) return;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05); lastTs = ts;
+    const nextDay = ((P.day - 1 + dt * 36 * +$("speed").value) % 365 + 365) % 365 + 1;
+    P.day = nextDay;
+    setParam("D", Math.round(nextDay));
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // ---------- SỰ KIỆN ----------
+  ["D", "L", "T"].forEach(id => bindParam(id, syncParams));
+  $("selChart").addEventListener("change", drawMainChart);
+  ["chkTerm", "chkLat", "chkRay"].forEach(id => $(id).addEventListener("change", drawStage));
+  document.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => { setRunning(false); setParam("D", +b.dataset.day); syncParams(); }));
+  document.querySelectorAll("[data-lat]").forEach(b => b.addEventListener("click", () => { setParam("L", +b.dataset.lat); syncParams(); }));
+  $("btnRun").addEventListener("click", () => setRunning(!running));
+  $("btnStep").addEventListener("click", () => { setRunning(false); const d = ((Math.round(P.day) - 1 + 5) % 365) + 1; setParam("D", d); syncParams(); });
+  $("btnReset").addEventListener("click", () => {
+    setRunning(false);
+    setParam("D", DEFAULTS.day); setParam("L", DEFAULTS.lat); setParam("T", DEFAULTS.tilt);
+    $("speed").value = "1"; $("selChart").value = "daylen";
+    $("chkTerm").checked = $("chkLat").checked = $("chkRay").checked = true;
+    syncParams();
+  });
+
+  function renderRows() {
+    $("tb").innerHTML = rows.map((x, i) =>
+      `<tr><td>${i + 1}</td><td>${x.date}</td><td>${fmtLat(x.deltaDeg)}</td><td>${fmtLat(x.lat)}</td><td>${fmt(x.dayH, 2)}</td><td>${fmt(x.nightH, 2)}</td><td>${x.hMax > 0 ? fmt(x.hMax, 1) : "–"}</td><td>${x.nh}</td><td><button class="s" data-del="${i}" aria-label="Xoá lần đo ${i + 1}">Xoá</button></td></tr>`).join("")
+      || `<tr><td colspan="9">Chưa có số liệu. Chọn ngày/vĩ độ rồi bấm "Ghi vào bảng số liệu".</td></tr>`;
+    $("btnCSV").disabled = $("btnClear").disabled = !rows.length;
+    drawFit();
+  }
+  $("btnRec").addEventListener("click", () => {
+    const m = solarState(P.day, P.lat, P.tilt);
+    rows.push({ day: Math.round(P.day), date: dayToDate(P.day), deltaDeg: m.deltaDeg, lat: P.lat, tilt: P.tilt, dayH: m.dayH, nightH: m.nightH, hMax: m.hMax, nh: m.nh });
+    $("recNote").textContent = `Đã ghi lần ${rows.length} (${dayToDate(P.day)}). Xem ở tab Bảng số liệu.`;
+    renderRows();
+  });
+  $("tb").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) { rows.splice(+b.dataset.del, 1); renderRows(); } });
+  $("btnClear").addEventListener("click", () => { rows = []; renderRows(); });
+  $("btnCSV").addEventListener("click", () => {
+    const csv = "\ufeffLần;Ngày;Thiên đỉnh (độ);Vĩ độ (độ);Độ nghiêng (độ);Ngày (h);Đêm (h);Góc nhập xạ (độ);Mùa BBC\r\n" +
+      rows.map((x, i) => [i + 1, x.date, fmt(x.deltaDeg, 1), fmt(x.lat, 1), fmt(x.tilt, 2), fmt(x.dayH, 2), fmt(x.nightH, 2), x.hMax > 0 ? fmt(x.hMax, 1) : "", x.nh].join(";")).join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "so-lieu-trai-dat-quanh-mat-troi.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // Kéo Trái Đất trực tiếp dọc quỹ đạo
+  const cv = $("cv");
+  function setDayFromPointer(e) {
+    if (!orbitGeo) return;
+    const b = cv.getBoundingClientRect();
+    const dx = (e.clientX - b.left - orbitGeo.ox) / orbitGeo.rx;
+    const dy = (e.clientY - b.top - orbitGeo.oy) / orbitGeo.ry;
+    const th = Math.atan2(dy, dx);
+    const lam = ((Math.PI / 2 - th) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const d = Math.round(((lam / (Math.PI * 2) * 365.25 + 80 - 1) % 365 + 365) % 365) + 1;
+    setParam("D", clamp(d, 1, 365)); syncParams();
+  }
+  cv.addEventListener("pointerdown", e => {
+    if (!orbitGeo) return;
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    const dist = Math.hypot((x - orbitGeo.ox) / orbitGeo.rx, (y - orbitGeo.oy) / orbitGeo.ry);
+    if (dist < 0.45 || dist > 1.45) return;
+    dragOrbit = true; setRunning(false); cv.setPointerCapture(e.pointerId); setDayFromPointer(e);
+  });
+  cv.addEventListener("pointermove", e => { if (dragOrbit) setDayFromPointer(e); });
+  ["pointerup", "pointercancel"].forEach(n => cv.addEventListener(n, () => { dragOrbit = false; }));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) setRunning(false); });
+
+  initHeader(); initTabs(); renderQuestions(); renderQuiz(null); renderTests(); renderRows(); syncParams();
+  new ResizeObserver(onResize).observe($("stage"));
+  setTimeout(() => { if (!(window.MathJax && MathJax.typesetPromise)) $("mjNotice").style.display = "block"; }, 8000);
+  window.MOPHONG = { selfTest };
+})();
+</script>
+</body>
+</html>
